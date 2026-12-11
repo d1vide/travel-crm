@@ -1,0 +1,16 @@
+name: travelcrm-demo
+
+services:
+  db:
+    restart: unless-stopped
+  stubs:
+    restart: unless-stopped
+  backend:
+    restart: unless-stopped
+    volumes:
+      - demo_state:/app/demo-state
+  web:
+    restart: unless-stopped
+
+volumes:
+  demo_state:
